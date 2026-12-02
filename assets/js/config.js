@@ -12,7 +12,6 @@ export const CONFIG = {
   product: {
     name: "MUT-3 Connector",
     fullName: "MUT-3 Connector for Mitsubishi MUT-III SE",
-    version: "1.9.0",
     releaseYear: 2026,
     priceUsd: 15,
     priceEurDisplay: 14,
@@ -31,6 +30,7 @@ export const CONFIG = {
   },
 
   payment: {
+    lavaProductUrl: "https://app.lava.top/products/1ba43e2c-8469-4858-9891-3bffa441234f",
     /**
      * Email configuration for license purchase requests
      */
