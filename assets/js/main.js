@@ -22,6 +22,20 @@ class App {
    * Bind event listeners for UI interactions
    */
   bindDomEvents() {
+    // Record a purchase CTA click without blocking the link or collecting its URL.
+    document.querySelectorAll("[data-buy-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = this.currentLang;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "purchase_cta_click",
+          cta_language: lang,
+          purchase_route: lang === "ru" ? "email" : "lava_top",
+          cta_placement: btn.getAttribute("data-buy-btn"),
+        });
+      });
+    });
+
     // Language Switcher Button(s)
     document.querySelectorAll("[data-action='toggle-lang']").forEach((btn) => {
       btn.addEventListener("click", () => {
